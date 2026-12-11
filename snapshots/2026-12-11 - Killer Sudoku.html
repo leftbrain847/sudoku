@@ -40,7 +40,7 @@
   --pencil: #6f7f99;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme=light]) {
   --bg: #121214;
   --panel: #1a1a1d;
   --ink: #ececec;
@@ -55,6 +55,22 @@
   --pencil: #7f90ab;
   }
 }
+:root[data-theme=dark] {
+  --bg: #121214;
+  --panel: #1a1a1d;
+  --ink: #ececec;
+  --muted: #7d7d84;
+  --line: #2a2a2f;
+  --grid: #202024;
+  --accent: #ececec;
+  --peer: rgba(127,144,171,.12);
+  --same: rgba(192,159,108,.22);
+  --sel: rgba(127,144,171,.30);
+  --wrong: #bd8676;
+  --pencil: #7f90ab;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
 /* Look after block_drop (snapshots/2026-12-10 - Block Drop.html). Colours, sizes and radii come from CONFIG.tokens,
    which the build writes into :root above this file. */
 * { box-sizing: border-box; }
@@ -1059,11 +1075,11 @@ function toast(msg) {
 }
 els.share.addEventListener('click', async () => {
   const text = currentShare();
-  try {
-    if (navigator.share) { await navigator.share({ text }); return; }
-    await navigator.clipboard.writeText(text);
-    toast('Copied');
-  } catch { toast('Could not share'); }
+  // the share sheet where there is one; if it's missing or refused (embedded frames), copy instead
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); toast('Copied'); } catch { toast('Could not share'); }
 });
 
 // ---- settings sheet ----

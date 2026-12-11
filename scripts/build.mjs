@@ -25,7 +25,9 @@ export function tokensCss(t = CONFIG.tokens, timing = CONFIG.timing) {
     `  --max-width: ${t.maxWidth};`, `  --pad: ${t.pad};`, `  --gap: ${t.gap};`, `  --plastic: ${t.plastic};`, `  --press-scale: ${t.pressScale};`,
     `  --press-ms: ${timing.pressMs}ms;`, ...Object.entries(t.type).map(([k, v]) => `  --t-${kebab(k)}: ${v};`),
   ].join('\n');
-  return `:root {\n${shared}\n${colours(t.light)}\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n${colours(t.dark)}\n  }\n}`;
+  // the system theme by default; a host page may force one with data-theme on <html> (as block_drop allows)
+  return `:root {\n${shared}\n${colours(t.light)}\n}\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=light]) {\n${colours(t.dark)}\n  }\n}\n`
+    + `:root[data-theme=dark] {\n${colours(t.dark)}\n}\n:root[data-theme=light] { color-scheme: light; }\n:root[data-theme=dark] { color-scheme: dark; }`;
 }
 
 export function build(root) {

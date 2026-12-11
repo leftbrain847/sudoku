@@ -277,11 +277,11 @@ function toast(msg) {
 }
 els.share.addEventListener('click', async () => {
   const text = currentShare();
-  try {
-    if (navigator.share) { await navigator.share({ text }); return; }
-    await navigator.clipboard.writeText(text);
-    toast('Copied');
-  } catch { toast('Could not share'); }
+  // the share sheet where there is one; if it's missing or refused (embedded frames), copy instead
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); toast('Copied'); } catch { toast('Could not share'); }
 });
 
 // ---- settings sheet ----

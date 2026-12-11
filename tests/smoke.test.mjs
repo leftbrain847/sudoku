@@ -29,6 +29,7 @@ test('build makes one self-contained page', () => {
   assert.doesNotMatch(html, /^\s*(import|export)\s/m, 'modules were bundled');
   assert.doesNotMatch(html, /sprint-public/i);
   assert.match(html, new RegExp(`--bg: ${CONFIG.tokens.light.bg}`), 'tokens come from CONFIG');
+  assert.match(html, /:root\[data-theme=dark\] \{\n  --bg: /, 'a host can force the dark theme');
   new vm.Script(html.match(/<script>([\s\S]*)<\/script>/)[1]); // parses
 });
 
