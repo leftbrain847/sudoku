@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Killer Sudoku</title>
+<meta name="claude:search" content="Killer Sudoku: a daily logic puzzle. Fill the 9x9 grid so every row, column and box holds 1 to 9 once, and the digits in each dashed cage add up to its total without repeating. Same puzzle for everyone each day, plus practice puzzles.">
+<style>
+/*TOKENS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1>Killer Sudoku</h1>
+    <div class="top-btns">
+      <button class="icon" id="mode" type="button">Practice</button>
+      <button class="icon gear" id="gear" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+    </div>
+  </header>
+  <section class="stats" aria-live="polite">
+    <div><span id="kind">Daily</span><b id="day">–</b></div>
+    <div><span>Level</span><b id="level">–</b></div>
+    <div><span>Time</span><b id="time">0:00</b></div>
+  </section>
+  <section class="stage">
+    <div class="board-wrap">
+      <canvas id="board" aria-label="Puzzle grid"></canvas>
+      <div class="overlay" id="win" hidden>
+        <p class="overlay-title">Solved</p>
+        <p class="overlay-sub" id="win-sub"></p>
+        <p class="share-text" id="share-text"></p>
+        <div class="overlay-btns">
+          <button type="button" class="primary" id="share">Share</button>
+          <button type="button" id="again">Practice</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tools" aria-label="Tools">
+    <button type="button" id="undo">Undo</button>
+    <button type="button" id="erase">Erase</button>
+    <button type="button" id="pencil" aria-pressed="false">Pencil</button>
+  </section>
+  <section class="pad" id="pad" aria-label="Digits"></section>
+  <footer class="foot"><span id="hint">Tap a cell, then a digit.</span><span class="keys">1–9 enter · P pencil · ⌫ erase · Z undo · arrows move</span></footer>
+  <div class="toast" id="toast" hidden></div>
+  <div class="scrim" id="sheet-scrim" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-head"><h2 id="sheet-title">Settings</h2><button type="button" id="sheet-done">Done</button></div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+</main>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
