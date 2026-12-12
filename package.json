@@ -1,0 +1,15 @@
+{
+  "name": "killer-sudoku",
+  "private": true,
+  "type": "module",
+  "description": "Daily Killer Sudoku: one self-contained page, with a build-time puzzle bank.",
+  "scripts": {
+    "pretest": "node scripts/ensure-browser.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "bank": "node scripts/gen-bank.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
